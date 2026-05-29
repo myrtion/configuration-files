@@ -1,0 +1,87 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "INPUT=$(cat); CMD=$(echo \"$INPUT\" | jq -r '.tool_input.command'); if echo \"$CMD\" | grep -qE '^\\s*(grep|rg|find|cat|head|tail|sed|awk)\\b'; then echo '{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"deny\",\"permissionDecisionReason\":\"Use dedicated tools: Grep (for grep/rg), Glob (for find), Read (for cat/head/tail), Edit (for sed/awk)\"}}'; fi"
+          },
+          {
+            "type": "command",
+            "command": "INPUT=$(cat); CMD=$(echo \"$INPUT\" | jq -r '.tool_input.command'); if echo \"$CMD\" | grep -qE 'git push .*(--force[^-]|--force$| -f[ $])' && ! echo \"$CMD\" | grep -q 'force-with-lease'; then echo '{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"deny\",\"permissionDecisionReason\":\"git push --force is not allowed. Pull first (git pull --rebase), then push normally. For intentional history rewrites, use --force-with-lease instead.\"}}'; fi"
+          },
+          {
+            "type": "command",
+            "command": "INPUT=$(cat); CMD=$(echo \"$INPUT\" | jq -r '.tool_input.command'); if echo \"$CMD\" | grep -qE '(javap|jar[[:space:]]+(tf|xf|tvf|xvf)|unzip[[:space:]]+.*\\.jar)'; then echo '{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"deny\",\"permissionDecisionReason\":\"Search /Users/aklingelschmidt/workspace first, then /tmp for already-decompiled archives. Only decompile JARs as a last resort.\"}}'; fi"
+          },
+          {
+            "type": "command",
+            "command": "INPUT=$(cat); CMD=$(echo \"$INPUT\" | jq -r '.tool_input.command'); if echo \"$CMD\" | grep -qE '-DskipTests|skipTests=true|--skip-tests|-Dmaven\\.test\\.skip|-Dmaven\\.skip\\.tests'; then echo '{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"deny\",\"permissionDecisionReason\":\"Do not skip tests. Run the full test suite.\"}}'; fi"
+          },
+          {
+            "type": "command",
+            "command": "INPUT=$(cat); CMD=$(echo \"$INPUT\" | jq -r '.tool_input.command'); if echo \"$CMD\" | grep -qE 'git (checkout -b|switch -c)'; then BRANCH=$(echo \"$CMD\" | grep -oE '(checkout -b|switch -c) [^ ]+' | awk '{print $NF}'); if [ -n \"$BRANCH\" ] && ! echo \"$BRANCH\" | grep -qE '^feature/TCS-[0-9]+-'; then printf '{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"ask\",\"permissionDecisionReason\":\"Branch name does not follow convention (feature/TCS-XXXXX-description). Got: %s — proceed anyway?\"}}' \"$BRANCH\"; fi; fi"
+          },
+          {
+            "type": "command",
+            "command": "INPUT=$(cat); CMD=$(echo \"$INPUT\" | jq -r '.tool_input.command'); if echo \"$CMD\" | grep -qE 'git commit' && ! echo \"$CMD\" | grep -qE '(--amend|--no-edit|TCS-[0-9]+)'; then echo '{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"deny\",\"permissionDecisionReason\":\"Commit message must include a Jira ticket prefix: TCS-XXXXX: short description\"}}'; fi"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "INPUT=$(cat); FILE=$(echo \"$INPUT\" | jq -r '.tool_input.file_path'); if echo \"$FILE\" | grep -qE '\\.(java|kt|scala|groovy|py|ts|js|tsx|jsx)$' && ! echo \"$FILE\" | grep -qiE '(test|spec)'; then echo 'Reminder: source file modified - verify test coverage before committing.'; fi"
+          }
+        ]
+      },
+      {
+        "matcher": "Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "INPUT=$(cat); FILE=$(echo \"$INPUT\" | jq -r '.tool_input.file_path'); if echo \"$FILE\" | grep -qE '\\.(java|kt|scala|groovy|py|ts|js|tsx|jsx)$' && ! echo \"$FILE\" | grep -qiE '(test|spec)'; then echo 'Reminder: source file modified - verify test coverage before committing.'; fi"
+          }
+        ]
+      }
+    ]
+  },
+  "enabledPlugins": {
+    "code-review@claude-plugins-official": true,
+    "skill-creator@claude-plugins-official": true,
+    "jdtls-lsp@claude-plugins-official": true,
+    "atlassian@claude-plugins-official": true,
+    "my-skills@my-skills": true,
+    "claude-tools@tcs-plugins": true,
+    "project-helper@tcs-plugins": true,
+    "review-tools@tcs-plugins": true,
+    "tcs-chapter-backend-trace-analysis@tcs-plugins": true,
+    "tcs-chapter-translation@tcs-plugins": true,
+    "tcs-team-claim@tcs-plugins": true,
+    "tcs-chapter-backend@tcs-plugins": true,
+    "tcs-general-productivity@tcs-plugins": true
+  },
+  "extraKnownMarketplaces": {
+    "my-skills": {
+      "source": {
+        "source": "directory",
+        "path": "/Users/aklingelschmidt/.claude/my-skills"
+      },
+      "autoUpdate": true
+    },
+    "tcs-plugins": {
+      "source": {
+        "source": "git",
+        "url": "git@gitlab.com:tinubu-public/tcs/tcs-toolkit.git",
+        "ref": "master"
+      },
+      "autoUpdate": true
+    }
+  }
+}
