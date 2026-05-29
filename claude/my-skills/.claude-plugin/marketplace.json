@@ -1,0 +1,13 @@
+{
+  "name": "my-skills",
+  "owner": {
+    "name": "Arnaud Klingelschmidt"
+  },
+  "plugins": [
+    {
+      "name": "my-skills",
+      "description": "Personal skills including bugfix-report",
+      "source": "./"
+    }
+  ]
+}
