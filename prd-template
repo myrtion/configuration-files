@@ -1,0 +1,335 @@
+# PRD Template
+
+This document captures what the Product team intends to build, why, and what must not be violated.
+It is the authoritative reference for solution design and implementation.
+It is intentionally not a traditional PRD and not a technical design.
+
+---
+
+## Versioning
+
+| Version | Date | Author | Changes |
+|---------|------|--------|---------|
+| 0.1 | YYYY-MM-DD | | Initial draft |
+
+## Interdependencies
+
+| Dependency | Type | Status | Notes |
+|------------|------|--------|-------|
+| | | | |
+
+---
+
+## Problem Statement
+
+[2-3 sentences. What problem exists, who it affects, and why it matters now.
+Anchored to evidence or user verbatims where available.
+Focus on business and user impact, not the solution.]
+
+---
+
+## Canonical Business Concepts — Regain Knowledge (Step 1)
+
+This section defines the authoritative business concepts used in this scope.
+
+For each concept:
+
+### [Concept Name]
+
+**Canonical name:** Used across product, tech, and documentation.
+
+**Business definition:** Short, precise definition in business terms.
+
+**Why it matters:** Why this concept exists and what business problem it supports.
+
+**Key attributes:**
+
+| Attribute | Classification | Description |
+|-----------|----------------|-------------|
+| | Mandatory | |
+| | Configurable | |
+| | Derived | |
+
+---
+
+## Users & Roles — Regain Knowledge (Step 1)
+
+List the relevant user roles and their perspective.
+
+### [Role Name]
+
+- **Who they are:** Business context
+- **What they care about:** In this scope
+- **Key constraints:** Permissions, visibility, responsibility
+
+---
+
+## JTBD (Intent-level) — Business Modelization (Step 2)
+
+Describe what users need to accomplish using structured Jobs To Be Done.
+Do not describe UI. Do describe user intent and outcomes.
+# PRD Template
+
+This document captures what the Product team intends to build, why, and what must not be violated.
+It is the authoritative reference for solution design and implementation.
+It is intentionally not a traditional PRD and not a technical design.
+
+---
+
+## Versioning
+
+| Version | Date | Author | Changes |
+|---------|------|--------|---------|
+| 0.1 | YYYY-MM-DD | | Initial draft |
+
+## Interdependencies
+
+| Dependency | Type | Status | Notes |
+|------------|------|--------|-------|
+| | | | |
+
+---
+
+## Problem Statement
+
+[2-3 sentences. What problem exists, who it affects, and why it matters now.
+Anchored to evidence or user verbatims where available.
+Focus on business and user impact, not the solution.]
+
+---
+
+## Canonical Business Concepts — Regain Knowledge (Step 1)
+
+This section defines the authoritative business concepts used in this scope.
+
+For each concept:
+
+### [Concept Name]
+
+**Canonical name:** Used across product, tech, and documentation.
+
+**Business definition:** Short, precise definition in business terms.
+
+**Why it matters:** Why this concept exists and what business problem it supports.
+
+**Key attributes:**
+
+| Attribute | Classification | Description |
+|-----------|----------------|-------------|
+| | Mandatory | |
+| | Configurable | |
+| | Derived | |
+
+---
+
+## Users & Roles — Regain Knowledge (Step 1)
+
+List the relevant user roles and their perspective.
+
+### [Role Name]
+
+- **Who they are:** Business context
+- **What they care about:** In this scope
+- **Key constraints:** Permissions, visibility, responsibility
+
+---
+
+## JTBD (Intent-level) — Business Modelization (Step 2)
+
+Describe what users need to accomplish using structured Jobs To Be Done.
+Do not describe UI. Do describe user intent and outcomes.
+
+| # | Priority | Persona | Job (When / I want to / So I can) |
+|---|----------|---------|-----------------------------------|
+| 1 | P0 | [Role] | When [situation], I want to [motivation], so I can [outcome] |
+
+Priority key: P0 = must have, P1 = important but deferrable, P2 = nice to have.
+
+---
+
+## Delivery Scope & Intent — Design (Step 3)
+
+### Objective
+
+What outcome is the Product team aiming for?
+How will the team know this intent has been met (signals, not dashboards)?
+
+### In scope
+
+Explicitly list what this document covers.
+
+-
+
+### Out of scope
+
+Explicitly list what is excluded, even if related.
+
+-
+
+### Success criteria
+
+Observable signals that indicate the intent is being met.
+
+-
+
+---
+
+## Rules, Constraints & Invariants — Design (Step 4)
+
+This section defines what must always be true.
+
+### Business rules
+
+Express rules in clear, conditional language (if / then).
+
+| # | Priority | Rule (IF / THEN) | Source |
+|---|----------|-------------------|--------|
+| 1 | P0 | IF [condition] THEN [consequence] | explicit / inferred |
+
+Priority key: P0 = invariant, P1 = important, P2 = configurable/flexible.
+
+### State & lifecycle constraints
+
+**Allowed states:**
+-
+
+**Allowed transitions:**
+-
+
+**Forbidden transitions:**
+-
+
+### Configuration constraints
+
+**What can vary by client:**
+-
+
+**What cannot be configured:**
+-
+
+**Guardrails to prevent invalid setups:**
+
+| # | Priority | Persona | Job (When / I want to / So I can) |
+|---|----------|---------|-----------------------------------|
+| 1 | P0 | [Role] | When [situation], I want to [motivation], so I can [outcome] |
+
+Priority key: P0 = must have, P1 = important but deferrable, P2 = nice to have.
+
+---
+
+## Delivery Scope & Intent — Design (Step 3)
+
+### Objective
+
+What outcome is the Product team aiming for?
+How will the team know this intent has been met (signals, not dashboards)?
+
+### In scope
+
+Explicitly list what this document covers.
+
+-
+
+### Out of scope
+
+Explicitly list what is excluded, even if related.
+
+-
+
+### Success criteria
+
+Observable signals that indicate the intent is being met.
+
+-
+
+---
+
+## Rules, Constraints & Invariants — Design (Step 4)
+
+This section defines what must always be true.
+
+### Business rules
+
+Express rules in clear, conditional language (if / then).
+
+| # | Priority | Rule (IF / THEN) | Source |
+|---|----------|-------------------|--------|
+| 1 | P0 | IF [condition] THEN [consequence] | explicit / inferred |
+
+Priority key: P0 = invariant, P1 = important, P2 = configurable/flexible.
+
+### State & lifecycle constraints
+
+**Allowed states:**
+-
+
+**Allowed transitions:**
+-
+
+**Forbidden transitions:**
+-
+
+### Configuration constraints
+
+**What can vary by client:**
+-
+
+**What cannot be configured:**
+-
+
+**Guardrails to prevent invalid setups:**
+-
+
+### Non-negotiables
+
+Legal, compliance, audit, or contractual constraints that must not be violated.
+
+-
+
+---
+
+## System Responsibilities & Events — Design (Step 5)
+
+Describe what the system is responsible for in this scope.
+
+### System responsibilities
+
+What the system must enforce, calculate, store, or expose.
+
+-
+
+### Events
+
+Key events that must be emitted or recorded:
+
+| Event | Trigger | Why it matters |
+|-------|---------|----------------|
+| | | Audit / Workflow / Analytics |
+
+---
+
+## Open Questions & Deferred Decisions
+
+> This section protects against silent interpretation. To be gradually removed as questions are resolved.
+
+### Open questions that block full certainty
+
+-
+
+### Decisions intentionally deferred
+
+-
+
+### Areas where assumptions must not be made
+
+-
+
+---
+
+## References
+
+- Prior discovery:
+- Miro boards:
+- Interviews:
+- FDRs/ADRs:
+- Other supporting documents:
